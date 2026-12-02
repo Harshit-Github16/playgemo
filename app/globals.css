@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  color-scheme: dark;
+  --background: #090D0C;
+  --foreground: #F5F8F5;
+  --surface: #0E1611;
+  --surface-elevated: #151D18;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+}
+
+html.light {
+  color-scheme: light;
+  --background: #F5F8F5;
+  --foreground: #080B09;
+  --surface: #FFFFFF;
+  --surface-elevated: #E9F0EA;
+  --border-subtle: rgba(8, 11, 9, 0.1);
+}
+
+html {
+  background-color: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  background-color: var(--background);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Nilo Ambient Grid */
+.nilo-bg-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(88, 242, 135, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(88, 242, 135, 0.03) 1px, transparent 1px);
+}
+
+html.light .nilo-bg-grid {
+  background-image: 
+    linear-gradient(to right, rgba(22, 163, 74, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 163, 74, 0.06) 1px, transparent 1px);
+}
+
+/* Nilo Card & Bento Styles */
+.nilo-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nilo-card:hover {
+  border-color: #58F287;
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px -12px rgba(88, 242, 135, 0.25);
+}
+
+html.light .nilo-card:hover {
+  border-color: #16A34A;
+  box-shadow: 0 16px 32px -12px rgba(22, 163, 74, 0.18);
+}
+
+/* Matt Black Ambient Grid (Clean and subtle, no harsh lines) */
+.matt-bg-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+}
+
+/* Clean Cards (Zero harsh borders, smooth transitions) */
+.glass-panel {
+  background: #111218;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.glass-card {
+  background: #12131a;
+  border: 1px solid transparent;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  background: #161722;
+  border-color: rgba(2, 254, 2, 0.5);
+  box-shadow: 0 16px 36px -12px rgba(2, 254, 2, 0.25);
+  transform: translateY(-4px);
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c1d27;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2e3040;
+}
+
+*:focus-visible {
+  outline: 2px solid #02fe02;
+  outline-offset: 2px;
+}
+
+/* Shimmer Sweep Animation for Buttons */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-20deg);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer-sweep 2.6s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shimmer-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(2, 254, 2, 0.25) 50%,
+    transparent 100%
+  );
+  animation: shimmer-sweep 2.6s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+/* Smooth Infinite Marquee Rows */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.marquee-track-rtl {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-rtl 40s linear infinite;
+}
+
+.marquee-track-ltr {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-ltr 40s linear infinite;
+}
+
+.marquee-row:hover .marquee-track-rtl,
+.marquee-row:hover .marquee-track-ltr {
+  animation-play-state: paused;
+}

@@ -1,0 +1,16 @@
+User-Agent: *
+Allow: /
+Allow: /games/
+Allow: /categories/
+Allow: /about
+Allow: /contact
+Allow: /privacy-policy
+Allow: /terms-and-conditions
+Disallow: /admin/
+Disallow: /api/
+Disallow: /search
+Disallow: /private/
+Disallow: /dashboard/
+
+Host: https://playgemo.com
+Sitemap: https://playgemo.com/sitemap.xml
